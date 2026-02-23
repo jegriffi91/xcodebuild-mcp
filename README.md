@@ -14,33 +14,31 @@ A token-efficient [MCP](https://modelcontextprotocol.io/) server for macOS/iOS d
 | `fast_incremental_build` | xcodemake incremental build with the same error rules |
 | `analyze_unused_code` | Periphery scan with pagination (max 20 results/page) |
 
-## Quick Start
+## Installation
+
+1. Install dependencies and build the server:
 
 ```bash
-# Install dependencies
 npm install
-
-# Build
 npm run build
-
-# Run (stdio transport — used by MCP clients)
-npm start
 ```
 
-## MCP Client Configuration
+## Setup Guide
 
-Add to your MCP client config (e.g. Claude Desktop, Copilot, Cursor):
+2. Add this MCP server to your AI client's configuration file (e.g., Claude Desktop, Cursor, or Copilot). Make sure to update the path to point to your local machine:
 
 ```json
 {
   "mcpServers": {
     "xcodebuild": {
       "command": "node",
-      "args": ["/Users/you/dev/xcodebuild-mcp/dist/index.js"]
+      "args": ["/absolute/path/to/xcodebuild-mcp/dist/index.js"]
     }
   }
 }
 ```
+
+**That's it!** Your AI client will automatically start the server in the background. You do **not** need to manually run `npm start`.
 
 ## Optional Dependencies
 
